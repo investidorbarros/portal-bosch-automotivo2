@@ -66,4 +66,19 @@ alert('O sistema de login seguro ainda será configurado.');
 });
 </script>
 </body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://kvduhmpphsfpdfvglsiw.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_FIxofoMJGrcWcZ0ztKLfPg_bXAxnD3e";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Supabase conectado ao Portal Bosch Automotivo!");
+</script>
+
 </html>
