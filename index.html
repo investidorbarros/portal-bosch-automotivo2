@@ -6,13 +6,16 @@
 <title>Portal Bosch Automotivo</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f2f2;color:#333}
-header{background:#e30613;color:white;text-align:center;padding:25px}
-main{max-width:420px;margin:35px auto;background:white;padding:24px;border-radius:10px}
-input,button{width:100%;padding:14px;margin:10px 0;font-size:16px}
-input{border:1px solid #bbb;border-radius:5px}
-button{background:#e30613;color:white;border:0;border-radius:5px;font-weight:bold}
-small{color:#666}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#202a35}
+header{background:#003b70;color:white;text-align:center;padding:25px;border-bottom:5px solid #e30613}
+main{max-width:500px;margin:30px auto;padding:22px;background:white;border-radius:12px;box-shadow:0 4px 18px #0001}
+h2,h3{color:#003b70}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input{width:100%;padding:14px;border:1px solid #bbb;border-radius:7px;font-size:16px}
+button{width:100%;padding:14px;margin-top:14px;background:#e30613;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold}
+.azul{background:#003b70}
+#admin{display:none;margin-top:20px}
+.aviso{font-size:13px;color:#555;background:#f2f6fa;padding:12px;border-radius:7px}
 </style>
 </head>
 <body>
@@ -21,18 +24,45 @@ small{color:#666}
 <p>Portal de Gestão</p>
 </header>
 <main>
-<h2>Acesso ao Portal</h2>
+<h2>Acesso do funcionário</h2>
+<p>Entre com seu login individual.</p>
 <form id="login">
-<input type="text" placeholder="Login do funcionário" required>
-<input type="password" placeholder="Senha" required>
+<label>Login do funcionário</label>
+<input type="text" placeholder="Digite seu login" required>
+<label>Senha</label>
+<input type="password" placeholder="Digite sua senha" required>
 <button type="submit">Entrar</button>
 </form>
-<small>Tela inicial demonstrativa. A autenticação segura será configurada na próxima etapa.</small>
+
+<button class="azul" type="button" onclick="abrirAdmin()">Área administrativa</button>
+
+<section id="admin">
+<h3>Cadastro de lojas</h3>
+<label>CNPJ da loja</label>
+<input placeholder="Digite o CNPJ">
+<button type="button" onclick="demo()">Adicionar loja</button>
+
+<h3>Cadastro de funcionários</h3>
+<label>Nome do funcionário</label>
+<input placeholder="Nome completo">
+<label>Login do funcionário</label>
+<input placeholder="Criar login">
+<button type="button" onclick="demo()">Adicionar funcionário</button>
+
+<p class="aviso">Prévia demonstrativa. O acesso seguro, os cadastros permanentes e as notificações serão ativados após configurar o banco de dados e as permissões.</p>
+</section>
 </main>
 <script>
+function abrirAdmin(){
+let a=document.getElementById('admin');
+a.style.display=a.style.display==='block'?'none':'block';
+}
+function demo(){
+alert('Função demonstrativa. Será ativada na próxima etapa.');
+}
 document.getElementById('login').addEventListener('submit',function(e){
 e.preventDefault();
-alert('Tela de acesso funcionando! O sistema de login ainda será configurado.');
+alert('O sistema de login seguro ainda será configurado.');
 });
 </script>
 </body>
